@@ -516,7 +516,7 @@ html[lang="fr"] .en-only{display:none}
 <span class="tag" data-en="Most popular" data-fr="Le plus demandé">Most popular</span>
 <h4 aria-level="3" data-en="Per week" data-fr="À la semaine">Per week</h4>
 <p class="season" data-en="7 nights, all seasons" data-fr="7 nuits, toutes saisons">7 nights, all seasons</p>
-<div class="amount">1 290 – 3 690 <small>€</small></div>
+<div class="amount">1 290 – 4 290 <small>€</small></div>
 <div class="per" data-en="per week" data-fr="par semaine">per week</div>
 </div>
 <div class="price-card">
@@ -529,8 +529,8 @@ html[lang="fr"] .en-only{display:none}
 <table class="price-table">
 <thead><tr><th data-en="Period" data-fr="Période">Period</th><th data-en="Weekly rate" data-fr="Tarif semaine">Weekly rate</th></tr></thead>
 <tbody>
-<tr><td data-en="Christmas / New Year holidays" data-fr="Vacances de Noël / Nouvel An">Christmas / New Year holidays</td><td>3 690 €</td></tr>
-<tr><td data-en="February holidays" data-fr="Vacances de février">February holidays</td><td>3 390 €</td></tr>
+<tr><td data-en="Christmas / New Year holidays" data-fr="Vacances de Noël / Nouvel An">Christmas / New Year holidays</td><td>4 290 €</td></tr>
+<tr><td data-en="February holidays" data-fr="Vacances de février">February holidays</td><td>4 290 €</td></tr>
 <tr><td data-en="Winter outside school holidays" data-fr="Hiver hors vacances scolaires">Winter outside school holidays</td><td>2 190 – 2 990 €</td></tr>
 <tr><td data-en="Summer" data-fr="Été">Summer</td><td>1 650 – 2 450 €</td></tr>
 <tr><td data-en="Off-season" data-fr="Hors saison">Off-season</td><td data-en="From 1,290 €" data-fr="À partir de 1 290 €">From 1,290 €</td></tr>
@@ -795,8 +795,8 @@ const PHOTOS=[
    status : 'booked' (réservé) ou 'option' (en attente).
    Le calendrier démarre automatiquement au mois courant.            */
 const CAL_CONFIG={
-  updated:'2026-11-15',            // date de dernière synchro depuis l'Excel de pilotage (à mettre à jour à chaque synchro)
-  monthsToShow:12,                 // nb de mois affichés à partir du mois courant
+  updated:'2026-12-27',            // date de dernière synchro depuis l'Excel de pilotage (à mettre à jour à chaque synchro)
+  monthsToShow:18,                 // nb de mois affichés à partir du mois courant
   ranges:[
     /* --- Hiver 2026-2027 --- */
     {start:'2026-12-18', end:'2026-12-23', status:'booked'},
@@ -846,15 +846,15 @@ const PUBLIC_HOLIDAYS={
 const PRICE_CONFIG=[{"start":"2026-11-15","end":"2026-12-05","mode":"night","price":290,"min":3},
   {"start":"2026-12-05","end":"2026-12-12","mode":"week","price":2390,"night":393,"min":7},
   {"start":"2026-12-12","end":"2026-12-16","mode":"week","price":2650,"night":435,"min":7},
-  {"start":"2026-12-16","end":"2026-12-23","mode":"week","price":3490,"night":573,"min":7},
-  {"start":"2026-12-23","end":"2027-01-02","mode":"week","price":3490,"night":573,"min":7},
+  {"start":"2026-12-16","end":"2026-12-23","mode":"week","price":3690,"night":606,"min":7},
+  {"start":"2026-12-23","end":"2027-01-02","mode":"week","price":3690,"night":606,"min":7},
   {"start":"2027-01-02","end":"2027-01-09","mode":"week","price":2650,"night":435,"min":7},
   {"start":"2027-01-09","end":"2027-01-16","mode":"week","price":2990,"night":491,"min":7},
   {"start":"2027-01-16","end":"2027-01-23","mode":"week","price":2990,"night":491,"min":7},
   {"start":"2027-01-23","end":"2027-01-30","mode":"week","price":2990,"night":491,"min":7},
   {"start":"2027-01-30","end":"2027-02-06","mode":"week","price":3290,"night":540,"min":7},
-  {"start":"2027-02-06","end":"2027-02-13","mode":"week","price":3490,"night":573,"min":7},
-  {"start":"2027-02-13","end":"2027-02-20","mode":"week","price":3490,"night":573,"min":7},
+  {"start":"2027-02-06","end":"2027-02-13","mode":"week","price":3690,"night":606,"min":7},
+  {"start":"2027-02-13","end":"2027-02-20","mode":"week","price":3690,"night":606,"min":7},
   {"start":"2027-02-20","end":"2027-02-27","mode":"week","price":3290,"night":540,"min":7},
   {"start":"2027-02-27","end":"2027-03-06","mode":"week","price":3290,"night":540,"min":7},
   {"start":"2027-03-06","end":"2027-03-13","mode":"week","price":2650,"night":435,"min":7},
@@ -882,7 +882,27 @@ const PRICE_CONFIG=[{"start":"2026-11-15","end":"2026-12-05","mode":"night","pri
   {"start":"2027-09-07","end":"2027-10-01","mode":"night","price":360,"min":3},
   {"start":"2027-10-01","end":"2027-10-23","mode":"night","price":290,"min":3},
   {"start":"2027-10-23","end":"2027-11-08","mode":"week","price":2380,"night":391,"min":6},
-  {"start":"2027-11-08","end":"2027-12-18","mode":"night","price":290,"min":3}];
+  {"start":"2027-11-08","end":"2027-12-18","mode":"night","price":290,"min":3},
+  {"start":"2027-12-18","end":"2027-12-26","mode":"week","price":3690,"night":606,"min":7},
+  {"start":"2027-12-26","end":"2028-01-02","mode":"week","price":4290,"night":705,"min":7},
+  {"start":"2028-01-02","end":"2028-01-09","mode":"week","price":2650,"night":435,"min":7},
+  {"start":"2028-01-09","end":"2028-01-15","mode":"week","price":2990,"night":491,"min":7},
+  {"start":"2028-01-15","end":"2028-01-22","mode":"week","price":2990,"night":491,"min":7},
+  {"start":"2028-01-22","end":"2028-01-29","mode":"week","price":2990,"night":491,"min":7},
+  {"start":"2028-01-29","end":"2028-02-05","mode":"week","price":3290,"night":540,"min":7},
+  {"start":"2028-02-05","end":"2028-02-12","mode":"week","price":3690,"night":606,"min":7},
+  {"start":"2028-02-12","end":"2028-02-19","mode":"week","price":4290,"night":705,"min":7},
+  {"start":"2028-02-19","end":"2028-02-26","mode":"week","price":4290,"night":705,"min":7},
+  {"start":"2028-02-26","end":"2028-03-04","mode":"week","price":3690,"night":606,"min":7},
+  {"start":"2028-03-04","end":"2028-03-11","mode":"week","price":2650,"night":435,"min":7},
+  {"start":"2028-03-11","end":"2028-03-18","mode":"week","price":2390,"night":393,"min":7},
+  {"start":"2028-03-18","end":"2028-03-25","mode":"week","price":2390,"night":393,"min":7},
+  {"start":"2028-03-25","end":"2028-04-01","mode":"week","price":2390,"night":393,"min":7},
+  {"start":"2028-04-01","end":"2028-04-08","mode":"week","price":2990,"night":491,"min":7},
+  {"start":"2028-04-08","end":"2028-04-15","mode":"week","price":2390,"night":393,"min":7},
+  {"start":"2028-04-15","end":"2028-04-22","mode":"week","price":2390,"night":393,"min":7},
+  {"start":"2028-04-22","end":"2028-04-29","mode":"week","price":2390,"night":393,"min":7},
+  {"start":"2028-04-29","end":"2028-05-06","mode":"week","price":2390,"night":393,"min":7}];
 /* PRICES:END */
 
 /* ============ I18N ============ */
