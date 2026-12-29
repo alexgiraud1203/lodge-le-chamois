@@ -297,7 +297,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .zA{background:#3b7dd8}.zB{background:#e0a020}.zC{background:#c0392b}
 .cal-days .ferie{font-weight:700;text-decoration:underline;text-decoration-color:var(--wood);text-underline-offset:3px}
 .cal-legend .zl{display:inline-flex;align-items:center;gap:5px}.cal-legend .zl i{display:inline-block;width:14px;height:4px;border-radius:1px}
-@media (hover:hover){.cal-days .pick[data-tip],.cal-days .option[data-tip]{position:relative}.cal-days .pick[data-tip]:hover::after,.cal-days .option[data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--forest-dark);color:#fff;font-size:12px;line-height:1.35;padding:6px 10px;border-radius:3px;white-space:nowrap;z-index:20;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}.cal-days .option[data-tip]:hover::after{background:#C0842F}}
+.cal-days .promo{box-shadow:inset 0 0 0 2px #B23A2E}
+@media (hover:hover){.cal-days .hastip{position:relative}.cal-days .hastip .tip{display:none}.cal-days .hastip:hover .tip{display:block;position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--forest-dark);color:#fff;font-size:12px;line-height:1.4;padding:6px 10px;border-radius:3px;white-space:nowrap;z-index:20;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.18);text-align:center}.cal-days .hastip:hover .tip .tnote{opacity:.8;font-size:11px}.cal-days .hastip:hover .tip s{opacity:.75}.cal-days .option:hover .tip{background:#C0842F}.cal-days .promo:hover .tip{background:#B23A2E}}
 .form-legal{margin-top:12px;font-size:12.5px;color:var(--muted);line-height:1.5}
 .form-legal a{color:var(--wood-dark);text-decoration:underline}
 .platforms-wrap{margin-top:34px;text-align:center}
@@ -479,12 +480,13 @@ html[lang="fr"] .en-only{display:none}
 <div class="center" style="max-width:720px">
 <p class="eyebrow" data-en="Calendar" data-fr="Calendrier">Calendar</p>
 <h2 data-en="Availability" data-fr="Disponibilités">Availability</h2>
-<p class="lead center" data-en="Pick your dates and we'll confirm availability and price within 24 hours. In season, the apartment is let by the week; off-season, from 3 nights." data-fr="Choisissez vos dates : nous vous confirmons la disponibilité et le tarif sous 24 h. En saison, la location se fait à la semaine ; hors saison, à partir de 3 nuits.">Pick your dates and we'll confirm availability and price within 24 hours. In season, the apartment is let by the week; off-season, from 3 nights.</p>
+<p class="lead center" data-en="Pick your dates and we'll confirm availability and price within 24 hours. In season, the apartment is let by the week (6 or 7 nights depending on the period); off-season, from 3 nights." data-fr="Choisissez vos dates : nous vous confirmons la disponibilité et le tarif sous 24 h. En saison, la location se fait à la semaine (6 ou 7 nuits selon les périodes) ; hors saison, à partir de 3 nuits.">Pick your dates and we'll confirm availability and price within 24 hours. In season, the apartment is let by the week (6 or 7 nights depending on the period); off-season, from 3 nights.</p>
 </div>
 <div class="cal-legend">
 <span><i class="dot free"></i> <span data-en="Available" data-fr="Disponible">Available</span></span>
 <span><i class="dot booked"></i> <span data-en="Booked" data-fr="Réservé">Booked</span></span>
 <span><i class="dot option"></i> <span data-en="On hold" data-fr="Option en cours">On hold</span></span>
+<span><i class="dot" style="background:#fff;box-shadow:inset 0 0 0 2px #B23A2E"></i> <span data-en="−10% offer" data-fr="Offre −10 %">−10% offer</span></span>
 <span class="zl"><i class="zA"></i><i class="zB"></i><i class="zC"></i> <span data-en="French school holidays, zones A, B, C" data-fr="Vacances scolaires zones A, B, C">French school holidays, zones A, B, C</span></span>
 <span><b style="text-decoration:underline;text-decoration-color:var(--wood);text-underline-offset:3px">14</b> <span data-en="Public holiday" data-fr="Jour férié">Public holiday</span></span>
 </div>
@@ -986,6 +988,9 @@ document.addEventListener('keydown',function(e){
 
 /* ============ CALENDAR RENDER ============ */
 function iso(d){return d.toISOString().slice(0,10);}
+var PROMO_CONFIG=[
+  {start:'2027-01-17', end:'2027-01-30', pct:0.10, fr:'Offre janvier', en:'January offer', noteFr:'6, 7 ou 10 nuits', noteEn:'6, 7 or 10 nights'}
+];
 function statusForDay(dstr){
   for(var i=0;i<CAL_CONFIG.ranges.length;i++){
     var r=CAL_CONFIG.ranges[i];
@@ -993,16 +998,27 @@ function statusForDay(dstr){
   }
   return null;
 }
+function promoForDay(dstr){
+  for(var i=0;i<PROMO_CONFIG.length;i++){var pr=PROMO_CONFIG[i];if(dstr>=pr.start&&dstr<pr.end)return pr;}
+  return null;
+}
 function priceForDay(dstr){
   for(var i=0;i<PRICE_CONFIG.length;i++){var p=PRICE_CONFIG[i];if(dstr>=p.start&&dstr<p.end)return p;}
   return null;
 }
+var SHORTSTAY_CONFIG=[
+  {start:'2027-01-09', end:'2027-01-13', min:4}
+];
+function shortStayForDay(dstr){for(var i=0;i<SHORTSTAY_CONFIG.length;i++){var s=SHORTSTAY_CONFIG[i];if(dstr>=s.start&&dstr<s.end)return s;}return null;}
+function eurFmt(n){var en=document.documentElement.lang==='en';return en?'€'+n.toLocaleString('en-GB'):n.toLocaleString('fr-FR')+' €';}
+function wd(dstr){var en=document.documentElement.lang==='en';var d=new Date(dstr+'T00:00:00');var fr=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],ee=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];return (en?ee:fr)[d.getDay()];}
 function priceTip(p){
   if(!p)return '';
   var en=document.documentElement.lang==='en';
-  var eur=function(n){return en?'€'+n.toLocaleString('en-GB'):n.toLocaleString('fr-FR')+' €';};
-  if(p.mode==='night')return en?eur(p.price)+' / night · '+p.min+' nights minimum':eur(p.price)+' / nuit · '+p.min+' nuits minimum';
-  return en?eur(p.price)+' / week · '+p.min+' nights minimum':eur(p.price)+' la semaine · '+p.min+' nuits minimum';
+  if(p.mode==='night')return en?eurFmt(p.price)+' / night · '+p.min+' nights minimum':eurFmt(p.price)+' / nuit · '+p.min+' nuits minimum';
+  var line=en?eurFmt(p.price)+' / week · '+p.min+' nights minimum':eurFmt(p.price)+' la semaine · '+p.min+' nuits minimum';
+  var arr=wd(p.start),dep=wd(p.end);
+  return line+'<br><span class="tnote">'+(en?(arr+' → '+dep):('du '+arr+' au '+dep))+'</span>';
 }
 function schoolZones(dstr){var z='',n='';for(var i=0;i<SCHOOL_HOLIDAYS.length;i++){var h=SCHOOL_HOLIDAYS[i];if(dstr>=h.start&&dstr<h.end){z+=h.zones;n=document.documentElement.lang==='en'?h.en:h.fr;}}z=['A','B','C'].filter(function(x){return z.indexOf(x)>=0;}).join('');return {z:z,n:n};}
 function dayExtras(dstr){var en=document.documentElement.lang==='en',s=schoolZones(dstr),f=PUBLIC_HOLIDAYS[dstr],parts=[];if(f)parts.push((en?'Public holiday: ':'Férié : ')+(en?f[1]:f[0]));if(s.z)parts.push((en?'School holidays':'Vacances scolaires')+' '+s.n.toLowerCase()+(s.z.length===3?(en?', all zones':', toutes zones'):(' '+(en?'zone':'zone')+(s.z.length>1?'s ':' ')+s.z.split('').join(', '))));return {zones:s.z,ferie:!!f,text:parts.join(' · ')};}
@@ -1028,14 +1044,30 @@ function buildCalendar(){
       var lbl=st==='booked'?(en?'booked':'réservé'):st==='option'?(en?'on hold':'en option'):(dstr<today?'':(en?'available':'disponible'));
       var future=dstr>=today, canPick=(!st&&future), showPrice=future&&(!st||st==='option');
       var ex=dayExtras(dstr);
-      var tip=showPrice?priceTip(priceForDay(dstr)):'';
-      if(st==='option'&&tip)tip=(en?'On hold · ':'Option en cours · ')+tip;
-      if(ex.text&&future)tip=tip?tip+' · '+ex.text:ex.text;
+      var pd=showPrice?priceForDay(dstr):null, pr=showPrice?promoForDay(dstr):null, ss=showPrice?shortStayForDay(dstr):null;
+      var tipHtml='';
+      if(showPrice&&pd){
+        if(pr){
+          var disc=Math.round(pd.price*(1-pr.pct)/10)*10;
+          var unit=pd.mode==='night'?(en?' / night':' / nuit'):(en?' / week':' la semaine');
+          var note=en?pr.noteEn:pr.noteFr;
+          tipHtml='<b>'+(en?pr.en:pr.fr)+' −'+Math.round(pr.pct*100)+'%</b><br><s>'+eurFmt(pd.price)+'</s> '+eurFmt(disc)+unit+(note?'<br><span class="tnote">'+note+'</span>':'');
+        } else if(ss){
+          tipHtml=(en?eurFmt(pd.night)+' / night · '+ss.min+' nights minimum':eurFmt(pd.night)+' / nuit · '+ss.min+' nuits minimum');
+        } else {
+          tipHtml=priceTip(pd);
+        }
+      }
+      if(st==='option'&&tipHtml)tipHtml=(en?'On hold · ':'Option en cours · ')+tipHtml;
+      if(ex.text&&future)tipHtml=tipHtml?tipHtml+'<br>'+ex.text:ex.text;
+      var tipTxt=tipHtml.replace(/<br>/g,' · ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
       var attrs=canPick?' data-date="'+dstr+'"':'';
-      if(tip)attrs+=' data-tip="'+tip+'" title="'+tip+'"';
+      if(tipTxt)attrs+=' title="'+tipTxt.replace(/"/g,'&quot;')+'"';
+      var tipSpan=tipHtml?'<span class="tip">'+tipHtml+'</span>':'';
       var bar=ex.zones?'<span class="zb" aria-hidden="true">'+ex.zones.split('').map(function(z){return '<i class="z'+z+'"></i>';}).join('')+'</span>':'';
       if(ex.ferie)cls+=' ferie';
-      html+='<div class="'+cls+(canPick?' pick':'')+'"'+attrs+'>'+day+bar+(lbl?'<span class="sr-only"> '+lbl+'</span>':'')+'</div>';
+      if(pr)cls+=' promo';
+      html+='<div class="'+cls+(canPick?' pick':'')+(tipHtml?' hastip':'')+'"'+attrs+'>'+day+bar+(lbl?'<span class="sr-only"> '+lbl+'</span>':'')+tipSpan+'</div>';
     }
     html+='</div></div>';
     grid.insertAdjacentHTML('beforeend',html);
