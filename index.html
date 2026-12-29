@@ -817,7 +817,7 @@ const PHOTOS=[
    status : 'booked' (réservé) ou 'option' (en attente).
    Le calendrier démarre automatiquement au mois courant.            */
 const CAL_CONFIG={
-  updated:'2026-12-27',            // date de dernière synchro depuis l'Excel de pilotage (à mettre à jour à chaque synchro)
+  updated:'2026-12-29',            // date de dernière synchro depuis l'Excel de pilotage (à mettre à jour à chaque synchro)
   monthsToShow:18,                 // nb de mois affichés à partir du mois courant
   ranges:[
     /* --- Hiver 2026-2027 --- */
@@ -831,7 +831,9 @@ const CAL_CONFIG={
     {start:'2027-02-20', end:'2027-02-27', status:'booked'},
     {start:'2027-02-27', end:'2027-03-06', status:'booked'},
     /* --- Été 2027 --- */
-    {start:'2027-07-09', end:'2027-07-12', status:'booked'}  // Booking.com 6699630249 + blocage 10-12/07
+    {start:'2027-07-09', end:'2027-07-12', status:'booked'},  // Booking.com 6699630249 + blocage 10-12/07
+    /* --- Hiver 2027-2028 --- */
+    {start:'2027-12-23', end:'2028-01-02', status:'option'}  // Nouvel An 2027-2028 — option posée (prix visible)
   ]
 };
 /* HOLIDAYS:START (source : service-public.gouv.fr, calendrier scolaire 2026-2027 et 2027-2028 ; fin = jour de reprise, exclu) */
@@ -1040,14 +1042,16 @@ function buildCalendar(){
       var st=statusForDay(dstr), cls=st?st:(dstr<today?'past':'');
       var en=document.documentElement.lang==='en';
       var lbl=st==='booked'?(en?'booked':'réservé'):st==='option'?(en?'on hold':'en option'):(dstr<today?'':(en?'available':'disponible'));
-      var pick=(!st&&dstr>=today)?' data-date="'+dstr+'"':'';
+      var future=dstr>=today, canPick=(!st&&future), showPrice=future&&(!st||st==='option');
       var ex=dayExtras(dstr);
-      var tip=pick?priceTip(priceForDay(dstr)):'';
-      if(ex.text&&dstr>=today)tip=tip?tip+' · '+ex.text:ex.text;
-      if(tip)pick+=' data-tip="'+tip+'" title="'+tip+'"';
+      var tip=showPrice?priceTip(priceForDay(dstr)):'';
+      if(st==='option'&&tip)tip=(en?'On hold · ':'Option en cours · ')+tip;
+      if(ex.text&&future)tip=tip?tip+' · '+ex.text:ex.text;
+      var attrs=canPick?' data-date="'+dstr+'"':'';
+      if(tip)attrs+=' data-tip="'+tip+'" title="'+tip+'"';
       var bar=ex.zones?'<span class="zb" aria-hidden="true">'+ex.zones.split('').map(function(z){return '<i class="z'+z+'"></i>';}).join('')+'</span>':'';
       if(ex.ferie)cls+=' ferie';
-      html+='<div class="'+cls+(pick?' pick':'')+'"'+pick+'>'+day+bar+(lbl?'<span class="sr-only"> '+lbl+'</span>':'')+'</div>';
+      html+='<div class="'+cls+(canPick?' pick':'')+'"'+attrs+'>'+day+bar+(lbl?'<span class="sr-only"> '+lbl+'</span>':'')+'</div>';
     }
     html+='</div></div>';
     grid.insertAdjacentHTML('beforeend',html);
