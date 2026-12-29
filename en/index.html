@@ -179,7 +179,7 @@ header.nav.scrolled{background:rgba(246,241,231,.96);box-shadow:0 2px 20px rgba(
 .cal-note{text-align:center;font-size:13.5px;color:var(--muted);margin-top:24px}
 
 /* PRICING */
-.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:20px}
 .price-card{background:#fff;border:1px solid var(--line);border-radius:4px;padding:30px 26px;position:relative;transition:.25s}
 .price-card:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
 .price-card.feat{border-color:var(--wood);border-width:1.5px}
@@ -524,6 +524,12 @@ html[lang="fr"] .en-only{display:none}
 <p class="season" data-en="Optional, on request" data-fr="En option, sur demande">Optional, on request</p>
 <div class="amount">250 <small>€</small></div>
 <div class="per" data-en="per week" data-fr="par semaine">per week</div>
+</div>
+<div class="price-card">
+<h4 aria-level="3" data-en="Pets" data-fr="Animaux">Pets</h4>
+<p class="season" data-en="Optional, on request" data-fr="En option, sur demande">Optional, on request</p>
+<div class="amount">10 <small>€</small></div>
+<div class="per" data-en="per day, per pet" data-fr="par jour et par animal">per day, per pet</div>
 </div>
 </div>
 <table class="price-table">
