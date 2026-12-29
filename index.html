@@ -1023,7 +1023,7 @@ function priceForDay(dstr){
   return null;
 }
 var SHORTSTAY_CONFIG=[
-  {start:'2027-01-09', end:'2027-01-13', min:4}
+  {start:'2027-01-09', end:'2027-01-13', min:4, pct:0.10, fr:'Offre janvier', en:'January offer'}
 ];
 function shortStayForDay(dstr){for(var i=0;i<SHORTSTAY_CONFIG.length;i++){var s=SHORTSTAY_CONFIG[i];if(dstr>=s.start&&dstr<s.end)return s;}return null;}
 function eurFmt(n){var en=document.documentElement.lang==='en';return en?'€'+n.toLocaleString('en-GB'):n.toLocaleString('fr-FR')+' €';}
@@ -1069,7 +1069,13 @@ function buildCalendar(){
           var note=en?pr.noteEn:pr.noteFr;
           tipHtml='<b>'+(en?pr.en:pr.fr)+' −'+Math.round(pr.pct*100)+'%</b><br><s>'+eurFmt(pd.price)+'</s> '+eurFmt(disc)+unit+(note?'<br><span class="tnote">'+note+'</span>':'');
         } else if(ss){
-          tipHtml=(en?eurFmt(pd.night)+' / night · '+ss.min+' nights minimum':eurFmt(pd.night)+' / nuit · '+ss.min+' nuits minimum');
+          if(ss.pct){
+            var sd=Math.round(pd.night*(1-ss.pct)/10)*10;
+            var su=en?' / night':' / nuit', sm=en?ss.min+' nights minimum':ss.min+' nuits minimum';
+            tipHtml='<b>'+(en?ss.en:ss.fr)+' −'+Math.round(ss.pct*100)+'%</b><br><s>'+eurFmt(pd.night)+'</s> '+eurFmt(sd)+su+'<br><span class="tnote">'+sm+'</span>';
+          } else {
+            tipHtml=(en?eurFmt(pd.night)+' / night · '+ss.min+' nights minimum':eurFmt(pd.night)+' / nuit · '+ss.min+' nuits minimum');
+          }
         } else {
           tipHtml=priceTip(pd);
         }
@@ -1082,7 +1088,7 @@ function buildCalendar(){
       var tipSpan=tipHtml?'<span class="tip">'+tipHtml+'</span>':'';
       var bar=ex.zones?'<span class="zb" aria-hidden="true">'+ex.zones.split('').map(function(z){return '<i class="z'+z+'"></i>';}).join('')+'</span>':'';
       if(ex.ferie)cls+=' ferie';
-      if(pr)cls+=' promo';
+      if(pr||(ss&&ss.pct))cls+=' promo';
       html+='<div class="'+cls+(canPick?' pick':'')+(tipHtml?' hastip':'')+'"'+attrs+'>'+day+bar+(lbl?'<span class="sr-only"> '+lbl+'</span>':'')+tipSpan+'</div>';
     }
     html+='</div></div>';
